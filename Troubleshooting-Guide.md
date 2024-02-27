@@ -5,7 +5,8 @@ If you are seeing the following error when trying to build or install pod, then 
 Error: DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead
 
 To update the DT_TOOLCHAIN_DIR to TOOLCHAIN_DIR, add below in your podfile, 
-`post_install do |installer|
+
+```post_install do |installer|
 
   installer.aggregate_targets.each do |target|
     target.xcconfigs.each do |variant, xcconfig|
@@ -20,7 +21,8 @@ end
         xcconfig_path = config.base_configuration_reference.real_path
         IO.write(xcconfig_path, IO.read(xcconfig_path).gsub("DT_TOOLCHAIN_DIR", "TOOLCHAIN_DIR"))
       end
-  end`
+  end
+```
 
 Please run the below command to update your cocoapod.
 `brew upgrade cocoapods`
