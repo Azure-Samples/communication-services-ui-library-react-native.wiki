@@ -39,6 +39,7 @@ To install pod manually, follow the below series of commands,
 `rm -rf Pods`
 
 `pod cache clean --all`
+
 `pod deintegrate`
 
 `pod setup`
