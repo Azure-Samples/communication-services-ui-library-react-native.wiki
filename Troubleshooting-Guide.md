@@ -26,16 +26,25 @@ end
 
 Please run the below command to update your cocoapod.
 `brew upgrade cocoapods`
+
 Then run pod update with,
+
 `pod install --repo-update`
 To install pod manually, follow the below series of commands,
+
 `cd ios`
+
 `rm Podfile.lock`
+
 `rm -rf Pods`
+
 `pod cache clean --all`
 `pod deintegrate`
+
 `pod setup`
+
 `pod install`
+
 
 If you still encounter similar error, then you have to replace the DT_TOOLCHAIN_DIR with TOOLCHAIN_DIR manually. 
 Go to project search and search for DT_TOOLCHAIN_DIR and replace manually one by one with TOOLCHAIN_DIR.
