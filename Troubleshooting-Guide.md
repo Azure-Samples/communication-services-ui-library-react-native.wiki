@@ -75,5 +75,5 @@ Please update the gradle-wrapper properties as well. For example,
 
 `distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-all.zip`
 
-
+Also please make sure to update your gradle jdk version to JDK-17 for React-Native 0.69 or later versions.
 
