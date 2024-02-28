@@ -2,7 +2,7 @@
 
 ### pod install failing on latest iOS version on or after 17
 If you are seeing the following error when trying to build or install pod, then you have to update your cocoapod version. 
-Error: DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead
+Error: **DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead**
 
 To update the DT_TOOLCHAIN_DIR to TOOLCHAIN_DIR, add below in your podfile, 
 
@@ -53,3 +53,15 @@ Go to project search and search for DT_TOOLCHAIN_DIR and replace manually one by
 
 ## Android
 
+
+### React-native Android fails to build on mac 
+If might see the below error while building your React-Native on Android on Mac on or after azure-communication-ui-calling:1.6.0 
+Error: **dlopen: failed to load __emutls_get_address**
+
+This error generates in React-Native version 0.69 and if you are using ui library version on or after 1.6.0 
+
+This is a common issue from React-Native JNI9 linking error. 
+
+You can refer or relate to the issue more [here](https://github.com/mrousavy/react-native-mmkv/issues/487). 
+
+Another way you can successfully avoid such issue if you try to build on any other machine except apple's silicon based M1/M2 chipset. 
