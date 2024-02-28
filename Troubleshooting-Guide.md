@@ -65,3 +65,15 @@ This is a common issue from React-Native JNI9 linking error.
 You can refer or relate to the issue more [here](https://github.com/mrousavy/react-native-mmkv/issues/487). 
 
 Another way you can successfully avoid such issue if you try to build on any other machine except apple's silicon based M1/M2 chipset. 
+
+### Gradle sync fails
+The gradle sync failure depends on the expected minimum gradle version for different React-Native versions. For example, gradle version 0.69, please update the gradle version on the build.gradle of android.
+
+`classpath("com.android.tools.build:gradle:7.4.2")`
+
+Please update the gradle-wrapper properties as well. For example, 
+
+`distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-all.zip`
+
+
+
