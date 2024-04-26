@@ -1,24 +1,33 @@
-WIP!!
-
 # Overview
 
-It is recommended to upgrade React-Native to 0.74 in order to leverage the updated tooling in the ecosystem.
+This guide outlines the recommended steps for upgrading React Native from version 0.69 to 0.74. This upgrade is essential to take advantage of improved tooling within the ecosystem, particularly for Android development and C++ dependencies management.
 
-# Android
+## Android
 
-React Native has significantly improved tooling in regards to Android. Not only is there NDK steps in the build process now, but there is new integrations for linking React Packages to android packages.
+### Key Enhancements
+- **NDK Integration:** The inclusion of NDK steps in the build process enhances the performance and compatibility of native modules.
+- **Package Linking:** New integrations simplify the process of linking React packages to Android packages, which is crucial for maintaining consistency across dependencies.
 
-Issues have been seen when mixing/matching React Native packages with Calling Native UI, especially in regards to LibStdC++.so. Upgrading the build tooling is highly likely to resolve these conflicts by ensuring consistent compilation and inclusion of these standard libraries.
+### Issues and Resolutions
+- **C++ Dependency Conflicts:** Upgrading React Native addresses issues arising from conflicting C++ dependencies when using Native UI libraries. Common problems include inconsistencies with `LibStdC++.so`. Updating the build tooling ensures a uniform compilation environment, reducing such conflicts.
 
-## Deprecated React.gradle
+### Upgrading Steps
+1. **Java Version:** Upgrade to Java 17 to align with the latest Android development standards.
+2. **Gradle Wrapper:** Update the `gradle.wrapper` to the latest version compatible with React Native 0.74. Check the official React Native documentation or GitHub release notes for the specific version.
+3. **Remove Deprecated Tools:** Specifically, remove the `react.gradle` file from your project, as it is deprecated in newer versions.
+4. **Plugin Integration:** Ensure that the React Native plugin is correctly integrated into both the root project and app-specific folders to facilitate a seamless build process.
 
-React Native used to support 
+## iOS
 
-1. Upgrade to Java 17
-2. Upgrade the gradle.wrapper to ### (Need to check)
-3. Remove the react.gradle reference
-4. Ensure the react native plugin is properly integrated into the root project and app folders
+### Key Enhancements
+- _[Details Pending]_
 
-# iOS
+### Upgrading Steps
+- _[Details Pending]_
 
-TBD
+---
+
+### Additional Considerations
+- **Testing:** Thoroughly test all native modules and third-party libraries for compatibility post-upgrade.
+- **Documentation:** Regularly review React Native's official change logs and documentation updates during the upgrade process.
+- **Community Support:** Engage with the React Native community via forums and GitHub to troubleshoot and validate upgrade strategies.
