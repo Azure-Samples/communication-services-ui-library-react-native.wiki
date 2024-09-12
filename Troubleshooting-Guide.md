@@ -77,3 +77,17 @@ Please update the gradle-wrapper properties as well. For example,
 
 Also please make sure to update your gradle jdk version to JDK-17 for React-Native 0.69 or later versions.
 
+### Android App Build Failure
+The native android `./gradlew build` command executes successfully but the react-native sample app fails when trying to run on android device. One potentially gets the following error-
+
+```
+Execution failed for task ':app:installDebug'.
+> java.util.concurrent.ExecutionException: com.android.builder.testing.api.DeviceException: com.android.ddmlib.InstallException: Connection reset by peer
+
+```
+
+Potential solutions could be for above scenario are:
+- Please check if there is a physical android device connected. To check run `adb devices` command.
+- Restart the adb server. To do so first run `kill adb-server` then `start adb-server`.
+- Check if there is already a debug application installed in the device. In that case, uninstall the application then run the install or run-android command.
+
